@@ -152,38 +152,44 @@ for item, qty in cart.items():
     padding = 20 - len(item.title())
     print(f"{qty} x {item.title()} {price_lbl:>{padding}}")
 
-padding = 17
+padding = 25
 
 print("-------------------------")
-price_lbl = f"$  {subtotal:.2f}"
+price_lbl = f"$ {subtotal:.2f}"
 print(f"Subtotal {price_lbl:>{padding - len("Subtotal")}}")
-
-# TODO 8: Use an if-elif-else chain to choose the discount:
-#         student -> STUDENT_DISCOUNT, else 5+ items -> BULK_DISCOUNT,
-#         else no discount. Print subtotal, discount (only if > 0),
-#         tax (on the discounted amount), and total.
 
 
 if is_student:
     discount = subtotal * STUDENT_DISCOUNT
     price_lbl = f"-$ {discount:.2f}"
-    print(f"Student discount {price_lbl:>22}")
+    print(f"Student discount {price_lbl:>{padding - len("Student discount")}}")
 elif item_count >= 5:
     discount = subtotal * BULK_DISCOUNT
-    print(f"Bulk discount     -$ {discount:.2f}")
+    price_lbl = f"-$ {discount:.2f}"
+    print(f"Bulk discount {price_lbl:>{padding - len("Bulk discount")}}")
 else:
     discount = 0
 
 tax = (subtotal-discount) * TAX_RATE
 price_lbl = f"$ {tax:.2f}"
-print(f"Tax {price_lbl:>22}")
+print(f"Tax  {price_lbl:>{padding - len("Tax")}}")
 
 total = subtotal - discount + tax
 price_lbl = f"$ {total:.2f}"
-print(f"TOTAL {price_lbl:>22}")
+print(f"TOTAL {price_lbl:>{padding - len("TOTAL")}}")
 
 # TODO 9: Use the MODULO operator: if the whole-dollar part of the total
 #         is even, print "Lucky even total — enjoy a free sticker!"
+if int(total) % 2 == 0:
+    print("Lucky even total — enjoy a free sticker!")
 
 # CHALLENGE: Ask for a 1–5 rating and use a dictionary plus .get() to
 #            print a different response for each rating.
+responses = {1 : "Sorry",
+             2 : "Sorry, we'll improve.",
+             3 : "Hey, not bad?",
+             4 : "Glad you like it.",
+             5 : "Thanks for the 5/5 rating!"}
+
+rating = int(input("How would you rate this experience from 1-5? "))
+print(responses.get(rating))
