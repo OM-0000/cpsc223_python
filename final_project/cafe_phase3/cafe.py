@@ -2,7 +2,7 @@
 Campus Café — Phase 3, Part B: Classes
 Python Crash Course, Chapter 9
 
-Your name:
+Your name: Ossama Mostafa
 
 Fill in each class. Replace 'pass' with working code.
 Then finish cafe_app.py, which imports these classes.
@@ -18,16 +18,18 @@ class MenuItem:
     """A single item on the café menu."""
 
     def __init__(self, name, price, category="food"):
-        # TODO: store name, price, and category as attributes
-        pass
+        #store name, price, and category as attributes
+        self.name = name
+        self.price = price
+        self.category = category
 
     def get_price(self):
         """Return the price of one of this item."""
-        pass
+        return self.price
 
     def label(self):
         """Return the name in title case, e.g. 'Bagel'."""
-        pass
+        return self.name.title()
 
     def describe(self):
         """Return a menu line like 'Bagel                  $ 3.25'."""
@@ -40,50 +42,61 @@ class Drink(MenuItem):
     SIZE_UPCHARGE = {"small": 0.00, "medium": 0.50, "large": 1.00}
 
     def __init__(self, name, price, size="small"):
-        # TODO: call super().__init__() with category="drink",
+        #call super().__init__() with category="drink",
         #       then store size
-        pass
+        super().__init__(name, price, "drink")
+        self.size = size
 
     def get_price(self):
         """OVERRIDE: base price + the upcharge for this size."""
-        pass
+        return self.price + self.SIZE_UPCHARGE[self.size]
 
     def label(self):
         """OVERRIDE: include the size, e.g. 'Large Latte'."""
-        pass
+        return (f"{self.size.title()} {self.name.title()}")
 
 
 class Customer:
     """A café customer who earns loyalty points."""
 
     def __init__(self, first, last, is_student=False):
-        # TODO: store first, last, is_student, and loyalty_points = 0
-        pass
+        #store first, last, is_student, and loyalty_points = 0
+        self.first = first
+        self.last = last
+        self.is_student = is_student
+        self.loyalty_points = 0
 
     def full_name(self):
         """Return 'First Last' in title case."""
-        pass
+        return f"{self.first.title()} {self.last.title()}"
 
     def add_points(self, dollars_spent):
         """Add 1 point per WHOLE dollar. Ignore zero or negative amounts."""
-        pass
+        points = int(dollars_spent)
+        if points > 0:
+            self.loyalty_points += points
 
 
 class Order:
     """One customer's order: a list of (MenuItem, quantity) tuples."""
 
     def __init__(self, customer):
-        # TODO: store the customer (an INSTANCE AS AN ATTRIBUTE)
+        #store the customer (an INSTANCE AS AN ATTRIBUTE)
         #       and an empty list called lines
-        pass
+        self.customer = customer
+        self.lines = []
 
     def add_item(self, item, qty=1):
         """Append (item, qty) to lines — but only if qty > 0."""
-        pass
+        if qty > 0:
+            self.lines.append((item, qty))
 
     def item_count(self):
         """Return the total number of items (add up the quantities)."""
-        pass
+        num_items = 0
+        for i, q in self.lines:
+            num_items += q
+        return num_items
 
     def subtotal(self):
         """Return the sum of price * qty for every line, rounded to 2."""
