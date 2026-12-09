@@ -100,23 +100,62 @@ class Order:
 
     def subtotal(self):
         """Return the sum of price * qty for every line, rounded to 2."""
-        pass
+        subtotal = 0.00
+        for i, q in self.lines:
+            subtotal += i.get_price() * q
+        return round(subtotal, 2)
 
     def discount_rate(self):
         """Student -> 15%, else 5+ items -> 10%, else 0."""
-        pass
+        if self.customer.is_student:
+            return STUDENT_DISCOUNT
+        elif self.item_count() >= BULK_THRESHOLD:
+            return BULK_DISCOUNT
+        else:
+            return 0
 
     def discount(self):
-        pass
+        return (self.subtotal() * self.discount_rate())
 
     def tax(self):
         """Tax on (subtotal - discount), rounded to 2."""
-        pass
+        return round((self.subtotal() - self.discount())*TAX_RATE,2)
 
     def total(self):
-        pass
+        return self.subtotal() - self.discount() + self.tax()
 
     def receipt(self):
         """RETURN (don't print) the receipt as one string.
         Build a list of lines, then return "\\n".join(lines)."""
-        pass
+
+        receipt_lines = []
+
+        #Print title/header
+        receipt_lines.append("----- RECEIPT -----")
+    #Print receipt items and their prices
+        for item, qty in self.lines:
+            line_price = qty * item.get_price()
+            price_lbl = f"$  {line_price:.2f}"
+            padding = 20 - len(item.label())
+            receipt_lines.append(f"{qty} x {item.label()} {price_lbl:>{padding}}")    
+
+    #Line break after receipt items
+        receipt_lines.append("-------------------------")
+    #Print subtotal
+        padding = 25
+        price_lbl = f"$ {self.subtotal():.2f}"
+        receipt_lines.append(f"Subtotal {price_lbl:>{padding - len("Subtotal")}}")
+
+    #Print discount
+        price_lbl = f"-$ {self.discount():.2f}"
+        receipt_lines.append(f"Discount {price_lbl:>{padding - len("Discount")}}")
+    #Print tax
+        price_lbl = f"$ {self.tax():.2f}"
+        receipt_lines.append(f"Tax {price_lbl:>{padding - len("Tax")}}")
+    #Print total
+        price_lbl = f"$ {self.total():.2f}"
+        receipt_lines.append(f"TOTAL {price_lbl:>{padding - len("TOTAL")}}")
+
+        self.customer.add_points(self.total())
+
+        return "\n".join(receipt_lines)
