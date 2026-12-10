@@ -1,0 +1,39 @@
+Phase 4 — changes to make in YOUR cafe_app.py (copied from Phase 3)
+=====================================================================
+
+1. Imports
+   from pathlib import Path
+   import storage
+
+   HERE = Path(__file__).parent
+   MENU_FILE = HERE / "menu.json"
+   HISTORY_FILE = HERE / "order_history.json"
+   LOYALTY_FILE = HERE / "loyalty.json"
+
+2. Delete the hard-coded DRINKS and FOODS dictionaries.
+   At the start of main():   menu = storage.load_menu(MENU_FILE)
+   Use menu["drinks"] and menu["food"] everywhere you used DRINKS / FOODS.
+   show_menu() should now take the menu as a parameter.
+
+3. Rewrite ask_quantity() Chapter 10 style:
+   try:   qty = int(text)
+   except ValueError:  print a friendly message
+   else:  return qty if it is 0–20
+
+4. Loyalty points that survive between runs:
+   loyalty = storage.load_loyalty(LOYALTY_FILE)
+   After creating the Customer, set customer.loyalty_points from
+   loyalty.get(customer.full_name(), 0) and print "Welcome back" if > 0.
+   After the receipt: add points, store them in the dictionary,
+   and call storage.save_loyalty(...).
+
+5. Save the order:
+   count = storage.save_order(HISTORY_FILE, order)
+   print(f"Order saved. That's order #{count} in the history file.")
+
+6. Test it: run the app twice with the same name. The second time you
+   should be welcomed back with your points. Open order_history.json and
+   loyalty.json to see what was written.
+
+7. Break it on purpose: rename menu.json and run again. Then put a typo
+   in menu.json. The app must NOT crash in either case.

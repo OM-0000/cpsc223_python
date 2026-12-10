@@ -1,0 +1,14 @@
+{
+    "drinks": {
+        "espresso": 3.00,
+        "latte": 4.75,
+        "drip coffee": 2.50,
+        "chai tea": 4.25,
+        "cold brew": 4.00
+    },
+    "food": {
+        "bagel": 3.25,
+        "croissant": 3.75,
+        "breakfast burrito": 6.50
+    }
+}
