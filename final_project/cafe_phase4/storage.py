@@ -2,7 +2,7 @@
 Campus Café — Phase 4: Saving and loading data
 Python Crash Course, Chapter 10
 
-Your name:
+Your name: Ossama Mostafa
 
 Copy cafe.py and cafe_app.py from your Phase 3 folder into this folder,
 then complete these functions. Replace each 'pass' with working code.
@@ -25,21 +25,46 @@ def load_menu(path):
       - json.JSONDecodeError -> print a warning, return DEFAULT_MENU
       - else -> return the menu you loaded
     """
+    menu_dict = DEFAULT_MENU
+
     path = Path(path)
-    pass
+    try:
+        with open(path) as file_object:
+            menu_dict = json.loads(file_object.read())
+    except FileNotFoundError:
+        print("Warning: menu.json not found. Using the default menu.")
+        return DEFAULT_MENU
+    except json.JSONDecodeError:
+        print("Warning: menu.json not found. Using the default menu.")
+        return DEFAULT_MENU
+    else:
+        return menu_dict
 
 
 def load_loyalty(path):
     """RETURN a dictionary of 'First Last' -> points.
     If the file doesn't exist yet (use path.exists()), return {}.
     If the JSON is broken, return {}."""
-    pass
+    path = Path(path)
+    if not path.exists():
+        return {}
+
+    loyalty_dict = {}
+    try:
+        with open(path) as file_object:
+            loyalty_dict = json.loads(file_object.read())
+    except json.JSONDecodeError:
+        return {}
+    else:
+        return loyalty_dict
 
 
 def save_loyalty(path, loyalty):
     """Write the loyalty dictionary to path with json.dumps(..., indent=4)
     and Path.write_text()."""
-    pass
+    path = Path(path)
+    path.write_text(json.dumps(loyalty, indent=4))
+
 
 
 def order_to_dict(order):
@@ -48,7 +73,16 @@ def order_to_dict(order):
      "items": [{"name": "latte", "qty": 2, "each": 5.75}, ...],
      "total": 19.67}
     """
-    pass
+    order_dict = {"customer" : order.customer.full_name(),
+                  "items" : [],
+                  "total" : 0}
+
+    for item, qty in order.lines:
+        temp_dict = {"name": item.label(), "qty": qty, "each": item.get_price()}
+        order_dict["items"].append(temp_dict)
+        order_dict["total"] += qty * item.get_price()
+
+    return order_dict
 
 
 def save_order(path, order):
@@ -58,7 +92,20 @@ def save_order(path, order):
     2. Append order_to_dict(order).
     3. Write the whole list back to the file.
     4. RETURN how many orders are now in the history."""
-    pass
+    order_list = []
+    path = Path(path)
+    try:
+        with open(path) as file_object:
+            text = file_object.read()
+            order_list = json.loads(text)
+    except FileNotFoundError:
+        pass
+    except json.JSONDecodeError:
+        pass
+    else:        
+        pass #todo: append order
+    
+    return 0
 
 
 def load_history(path):
