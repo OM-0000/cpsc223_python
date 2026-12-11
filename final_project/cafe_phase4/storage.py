@@ -102,12 +102,28 @@ def save_order(path, order):
         pass
     except json.JSONDecodeError:
         pass
-    else:        
-        pass #todo: append order
+    else:
+        pass
+
+    order_list.append(order_to_dict(order))
+    path.write_text(json.dumps(order_list))    
     
-    return 0
+    return len(order_list)
 
 
 def load_history(path):
     """RETURN the list of past orders, or [] if there is no valid file."""
-    pass
+    path = Path(path)
+    order_list = []
+    try:
+        with open(path) as file_object:
+            text = file_object.read()
+            order_list = json.loads(text)
+    except FileNotFoundError:
+        pass
+    except json.JSONDecodeError:
+        pass
+    else:        
+        pass
+    
+    return order_list
